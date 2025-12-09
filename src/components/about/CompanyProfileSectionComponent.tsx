@@ -69,7 +69,8 @@ const CompanyProfileSectionComponent = () => {
               </td>
             </tr>
             <tr className="text-sm md:text-base lg:text-xl">
-              <td className="px-0 md:px-4 py-3 align-top">お問い合わせ窓口
+              <td className="px-0 md:px-4 py-3 align-top">
+                お問い合わせ窓口
                 <br />（事業別）</td>
               <td className="px-2 md:px-4 py-3">
                 <p className="leading-relaxed tracking-wider">

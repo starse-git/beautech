@@ -270,7 +270,7 @@ const InfraFormComponent = () => {
                   <FormControl>
                     <Input
                       className="border-gray-300"
-                      placeholder={"例：〒103-0004　東京都中央区東日本橋1丁目3-3　TYDビル 3F"}
+                      placeholder={"例：〒104-0045　東京都中央区築地6丁目1-9　門跡木村ビル2F"}
                       {...field}
                     />
                   </FormControl>

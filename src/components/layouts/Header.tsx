@@ -5,39 +5,101 @@ import Image from 'next/image'
 import Logo from '@/assets/img/logo.png'
 import { Menu, X } from "lucide-react"
 import SmoothScrollLink from "../common/SmoothScrollLink";
+import { useI18n } from '@/hooks/useI18n';
 const Header = () => {
   const [open, setOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const navLinks = [
-    {
-      href: "/about",
-      label: "企業情報",
-      subNav: [
-        { href: "/about#companyPhilosophy", label: "企業理念" },
-        { href: "/about#ceoMessage", label: "社長メッセージ" },
-        { href: "/about#history", label: "沿革" },
-        { href: "/about#access", label: "アクセス" },
-      ],
-    },
-    {
-      href: "/business",
-      label: "BEAUTECHのしごと",
-      subNav: [
-        { href: "/business#cosmetics", label: "コスメ事業" },
-        { href: "/business#it", label: "IT事業" },
-      ],
-    },
-    { href: "/recruit", label: "採用情報", subNav: [] },
-    {
-      href: "/contact",
-      label: "お問い合わせ",
-      subNav: [
-        { href: "/contact", label: "法人のお客様" },
-        { href: "/personalcontact", label: "個人のお客様" },
-      ],
-    },
-  ];
+  const { t, language, changeLanguage } = useI18n();
+
+  // const navLinks = [
+  //   {
+  //     href: "/about",
+  //     label: t("header.company"),
+  //     // label: "企業情報",
+  //     subNav: [
+  //       { href: "/about#companyPhilosophy", label: "企業理念" },
+  //       { href: "/about#ceoMessage", label: "社長メッセージ" },
+  //       { href: "/about#history", label: "沿革" },
+  //       { href: "/about#access", label: "アクセス" },
+  //     ],
+  //   },
+  //   {
+  //     href: "/business",
+  //     label: "BEAUTECHのしごと",
+  //     subNav: [
+  //       { href: "/business#cosmetics", label: "コスメ事業" },
+  //       { href: "/business#it", label: "IT事業" },
+  //     ],
+  //   },
+  //   { href: "/recruit", label: "採用情報", subNav: [] },
+  //   {
+  //     href: "/contact",
+  //     label: "お問い合わせ",
+  //     subNav: [
+  //       { href: "/contact", label: "法人のお客様" },
+  //       { href: "/personalcontact", label: "個人のお客様" },
+  //     ],
+  //   },
+  // ];
+
+const navLinks = [
+  {
+    href: "/about",
+    label: t("header.company"),
+    subNav: [
+      {
+        href: "/about#companyPhilosophy",
+        label: t("header.companyPhilosophy"),
+      },
+      {
+        href: "/about#ceoMessage",
+        label: t("header.ceoMessage"),
+      },
+      {
+        href: "/about#history",
+        label: t("header.history"),
+      },
+      {
+        href: "/about#access",
+        label: t("header.access"),
+      },
+    ],
+  },
+  {
+    href: "/business",
+    label: t("header.business"),
+    subNav: [
+      {
+        href: "/business#cosmetics",
+        label: t("header.cosmetics"),
+      },
+      {
+        href: "/business#it",
+        label: t("header.it"),
+      },
+    ],
+  },
+  {
+    href: "/recruit",
+    label: t("header.recruit"),
+    subNav: [],
+  },
+  {
+    href: "/contact",
+    label: t("header.contact"),
+    subNav: [
+      {
+        href: "/contact",
+        label: t("header.corporate"),
+      },
+      {
+        href: "/personalcontact",
+        label: t("header.personal"),
+      },
+    ],
+  },
+];
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
@@ -67,7 +129,7 @@ const Header = () => {
                 />
               </Link>
             </h1>
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center gap-6">
               <ul className="flex space-x-5">
                 {navLinks.map((link, index) => (
                   <li
@@ -114,6 +176,37 @@ const Header = () => {
                   </li>
                 ))}
               </ul>
+              <div className="hidden md:flex items-center gap-2">
+  <button
+    onClick={() => changeLanguage("ja")}
+    className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+      language === "ja"
+        ? "bg-pinkBrand text-white"
+        : "border border-pinkBrand bg-white text-pinkBrand hover:bg-pinkBrand hover:text-white"
+    }`}
+  >
+    JP
+  </button>
+
+  <button
+    onClick={() => changeLanguage("en")}
+    className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+      language === "en"
+        ? "bg-pinkBrand text-white"
+        : "border border-pinkBrand bg-white text-pinkBrand hover:bg-pinkBrand hover:text-white"
+    }`}
+  >
+    EN
+  </button>
+</div>
+              {/* <select
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="rounded border border-white bg-transparent px-2 py-1 text-white"
+              >
+                <option value="ja">日本語</option>
+                <option value="en">English</option>
+              </select> */}
             </div>
             <div className="md:hidden flex items-center">
               {/* Mobile Menu Button */}
@@ -180,6 +273,37 @@ const Header = () => {
               </li>
             ))}
           </ul>
+          {/* <div className="mb-6">
+            <select
+              value={language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="w-full rounded border border-pinkBrand bg-white px-3 py-2 text-pinkBrand"
+            >
+              <option value="ja">日本語</option>
+              <option value="en">English</option>
+            </select>
+          </div> */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => changeLanguage("ja")}
+              className={`rounded px-3 py-1 text-sm ${language === "ja"
+                  ? "bg-pinkBrand text-white"
+                  : "bg-white text-pinkBrand border border-pinkBrand"
+                }`}
+            >
+              JP
+            </button>
+
+            <button
+              onClick={() => changeLanguage("en")}
+              className={`rounded px-3 py-1 text-sm ${language === "en"
+                  ? "bg-pinkBrand text-white"
+                  : "bg-white text-pinkBrand border border-pinkBrand"
+                }`}
+            >
+              EN
+            </button>
+          </div>
         </div>
       </div>
     </>

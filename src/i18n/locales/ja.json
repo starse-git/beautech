@@ -1,0 +1,18 @@
+{
+  "welcome": "ようこそ",
+  "about": "会社概要",
+  "header": {
+    "company": "企業情報",
+    "companyPhilosophy": "企業理念",
+    "ceoMessage": "社長メッセージ",
+    "history": "沿革",
+    "access": "アクセス",
+    "business": "BEAUTECHのしごと",
+    "cosmetics": "コスメ事業",
+    "it": "IT事業",
+    "recruit": "採用情報",
+    "contact": "お問い合わせ",
+    "corporate": "法人のお客様",
+    "personal": "個人のお客様"
+  }
+}

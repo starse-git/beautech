@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Zen_Kaku_Gothic_New,Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import I18nProvider from "./I18nProvider";
 
 const zenKaku = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku",
@@ -40,9 +41,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${zenKaku.variable} antialiased`}
       >
-        {children}
+   <I18nProvider>
+    {children}
+  </I18nProvider>
         <Toaster />
       </body>
     </html>
   );
 }
+

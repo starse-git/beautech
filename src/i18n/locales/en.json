@@ -1,0 +1,18 @@
+{
+  "welcome": "Welcome",
+  "about": "About Us",
+  "header": {
+    "company": "Company",
+    "companyPhilosophy": "Corporate Philosophy",
+    "ceoMessage": "CEO Message",
+    "history": "History",
+    "access": "Access",
+    "business": "Our Business",
+    "cosmetics": "Cosmetics",
+    "it": "IT Business",
+    "recruit": "Careers",
+    "contact": "Contact",
+    "corporate": "Corporate Customers",
+    "personal": "Individual Customers"
+  }
+}
